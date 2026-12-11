@@ -1,3 +1,4 @@
+const { randomUUID } = require("node:crypto");
 async function obtenerMuestra() {
     const respuesta = await fetch(process.env.ACQUISITION_URL, {
         method: "POST",
@@ -23,7 +24,8 @@ async function solicitarPrediccion(muestra) {
             features: muestra.features,
             meta: {
                 dataId: muestra.dataId,
-                source: "orchestrator"
+                source: "orchestrator",
+                correlationId: randomUUID()
             }
         })
     });
